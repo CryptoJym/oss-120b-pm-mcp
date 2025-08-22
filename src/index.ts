@@ -190,9 +190,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     switch (name) {
       case 'analyze_project':
         const analysis = await pmEngine.analyzeProject(
-          args.repo_owner as string,
-          args.repo_name as string,
-          args.deep_analysis as boolean
+          args?.repo_owner as string,
+          args?.repo_name as string,
+          args?.deep_analysis as boolean
         );
         return {
           content: [
@@ -205,8 +205,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'sync_projects':
         const syncResult = await pmEngine.syncProjects(
-          args.mode as string || 'quick',
-          args.dry_run as boolean
+          args?.mode as string || 'quick',
+          args?.dry_run as boolean
         );
         return {
           content: [
@@ -219,8 +219,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'detect_patterns':
         const patterns = await pmEngine.detectPatterns(
-          args.days_back as number || 7,
-          args.min_confidence as number || 0.7
+          args?.days_back as number || 7,
+          args?.min_confidence as number || 0.7
         );
         return {
           content: [
@@ -233,8 +233,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'populate_fields':
         const population = await pmEngine.populateFields(
-          args.project_id as string,
-          args.auto_approve as boolean
+          args?.project_id as string,
+          args?.auto_approve as boolean
         );
         return {
           content: [
@@ -247,9 +247,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'generate_summary':
         const summary = await pmEngine.generateSummary(
-          args.period as string || 'daily',
-          args.start_date as string,
-          args.end_date as string
+          args?.period as string || 'daily',
+          args?.start_date as string,
+          args?.end_date as string
         );
         return {
           content: [
@@ -262,8 +262,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'self_optimize':
         const optimization = await pmEngine.selfOptimize(
-          args.include_metrics as boolean,
-          args.apply_recommendations as boolean
+          args?.include_metrics as boolean,
+          args?.apply_recommendations as boolean
         );
         return {
           content: [
@@ -276,8 +276,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
       case 'query_pm':
         const response = await pmEngine.queryPM(
-          args.query as string,
-          args.context as any
+          args?.query as string,
+          args?.context as any
         );
         return {
           content: [
@@ -289,7 +289,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         };
         
       case 'get_prime_directive':
-        const directive = pmEngine.getPrimeDirective(args.section as string);
+        const directive = pmEngine.getPrimeDirective(args?.section as string);
         return {
           content: [
             {

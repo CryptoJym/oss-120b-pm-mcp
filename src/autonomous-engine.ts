@@ -8,6 +8,7 @@ export interface EngineConfig {
   githubToken?: string;
   mem0ApiKey?: string;
   oss120bClient: OSS120BClient;
+  dryRun?: boolean;
 }
 
 export class AutonomousPMEngine {
@@ -79,9 +80,14 @@ export class AutonomousPMEngine {
       dryRun,
       synced: 0,
       updated: 0,
-      errors: [],
-      patterns: [],
-      duration: 0
+      errors: [] as string[],
+      patterns: [] as any[],
+      duration: 0,
+      totalProjects: {
+        github: 0,
+        notion: 0,
+        motion: 0
+      }
     };
     
     try {
@@ -186,8 +192,8 @@ export class AutonomousPMEngine {
       const results = {
         project: projectId,
         suggested: suggestions.content.fields || [],
-        auto_populated: [],
-        pending_approval: []
+        auto_populated: [] as any[],
+        pending_approval: [] as any[]
       };
       
       // Process suggestions
@@ -197,9 +203,9 @@ export class AutonomousPMEngine {
           if (!this.config.dryRun) {
             await this.updateNotionField(projectId, field);
           }
-          results.auto_populated.push(field);
+          (results.auto_populated as any[]).push(field);
         } else {
-          results.pending_approval.push(field);
+          (results.pending_approval as any[]).push(field);
         }
       }
       

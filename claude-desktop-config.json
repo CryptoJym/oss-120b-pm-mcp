@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "oss-120b-pm": {
+      "command": "node",
+      "args": ["/Users/jamesbrady/oss-120b-mcp-server/dist/index.js"],
+      "env": {
+        "OLLAMA_BASE_URL": "http://localhost:11434",
+        "OSS_MODEL": "gpt-oss:120b",
+        "MEM0_API_KEY": "m0-oa1CFAoAvxCjAxgnmkM8Ybf2R9u9UamkI4PvcIdn",
+        "GITHUB_TOKEN": "YOUR_GITHUB_TOKEN",
+        "NOTION_API_KEY": "YOUR_NOTION_API_KEY",
+        "MOTION_API_KEY": "YOUR_MOTION_API_KEY"
+      }
+    }
+  }
+}
