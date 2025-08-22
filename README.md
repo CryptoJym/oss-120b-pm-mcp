@@ -14,8 +14,27 @@ An MCP (Model Context Protocol) server that provides autonomous project manageme
 
 ## Installation
 
+### Quick Setup (Recommended)
+
 ```bash
-npm install -g @utlyze/oss-120b-pm-mcp
+# Clone the repository
+git clone https://github.com/CryptoJym/oss-120b-pm-mcp.git
+cd oss-120b-pm-mcp
+
+# Run the setup script (configures both Claude Code and Cursor)
+./setup-oss120b-mcp.sh
+```
+
+### Manual Installation
+
+```bash
+# Clone and build
+git clone https://github.com/CryptoJym/oss-120b-pm-mcp.git
+cd oss-120b-pm-mcp
+npm install
+npm run build
+
+# Configure your MCP client manually (see Configuration section)
 ```
 
 ## Configuration
@@ -42,14 +61,39 @@ LOG_LEVEL=info
 
 ### MCP Configuration
 
-Add to your Claude Desktop or MCP client configuration:
+#### For Claude Code
+
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "oss-120b-pm": {
-      "command": "npx",
-      "args": ["-y", "@utlyze/oss-120b-pm-mcp"],
+      "command": "node",
+      "args": ["/path/to/oss-120b-pm-mcp/dist/index.js"],
+      "env": {
+        "OLLAMA_BASE_URL": "http://localhost:11434",
+        "OSS_MODEL": "gpt-oss:120b",
+        "MEM0_API_KEY": "your_mem0_api_key",
+        "GITHUB_TOKEN": "your_github_token",
+        "NOTION_API_KEY": "your_notion_api_key",
+        "MOTION_API_KEY": "your_motion_api_key"
+      }
+    }
+  }
+}
+```
+
+#### For Cursor
+
+Add to `~/Library/Application Support/Cursor/User/mcp/config.json`:
+
+```json
+{
+  "mcpServers": {
+    "oss-120b-pm": {
+      "command": "node",
+      "args": ["/path/to/oss-120b-pm-mcp/dist/index.js"],
       "env": {
         "OLLAMA_BASE_URL": "http://localhost:11434",
         "OSS_MODEL": "gpt-oss:120b",
@@ -243,7 +287,7 @@ await mcp.call('get_prime_directive', { section: 'all' });
 
 ```bash
 # Clone the repository
-git clone https://github.com/utlyze/oss-120b-pm-mcp.git
+git clone https://github.com/CryptoJym/oss-120b-pm-mcp.git
 cd oss-120b-pm-mcp
 
 # Install dependencies
@@ -275,4 +319,4 @@ Contributions are welcome! Please read our contributing guidelines and submit pu
 
 ## Support
 
-For issues and feature requests, please use the [GitHub issue tracker](https://github.com/utlyze/oss-120b-pm-mcp/issues).
+For issues and feature requests, please use the [GitHub issue tracker](https://github.com/CryptoJym/oss-120b-pm-mcp/issues).
